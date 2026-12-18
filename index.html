@@ -318,11 +318,8 @@ function clearSig(){
   document.getElementById('ph').style.display='flex';
   document.getElementById('out').style.display='none';
 }
-document.getElementById('btnClear').onclick=function(){
-  selectedGoals={}; Array.prototype.forEach.call(gbox.children,function(c){ c.className='goal'; });
-  ['fGap','fSprint','fWeekend'].forEach(function(id){ document.getElementById(id).value=''; });
-  clearSig(); pick(cur);
-};
+// 仅清空签名框，保留已选门店、已勾目标与已填数字
+document.getElementById('btnClear').onclick=clearSig;
 window.addEventListener('resize',function(){
   var old=cv.toDataURL(); sizeCanvas();
   if(hasInk){ var img=new Image(); img.onload=function(){ ctx.drawImage(img,0,0,cv.clientWidth,cv.clientHeight); }; img.src=old; }
